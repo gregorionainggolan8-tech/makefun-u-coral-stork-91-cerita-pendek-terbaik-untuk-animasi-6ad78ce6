@@ -28,6 +28,13 @@ STORY = (
 
 
 def main() -> None:
+    # Mirror the competition gate: the story must be UTF-8 text of 1 to
+    # 1000 characters, not only white space. Fail loudly instead of
+    # writing an entry the gate would refuse.
+    if not (1 <= len(STORY) <= 1000):
+        raise SystemExit(f"story is {len(STORY)} characters, must be 1-1000")
+    if not STORY.strip():
+        raise SystemExit("story is only white space")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(STORY)
